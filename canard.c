@@ -466,7 +466,8 @@ int16_t canardHandleRxFrame(CanardInstance* ins, const CanardCANFrame* frame, ui
     // Resolving the state flags:
     const bool not_initialized = rx_state->timestamp_usec == 0;
     const bool tid_timed_out = (timestamp_usec - rx_state->timestamp_usec) > TRANSFER_TIMEOUT_USEC;
-    const bool same_iface = frame->iface_id == rx_state->iface_id;
+    // const bool same_iface = frame->iface_id == rx_state->iface_id;
+    const bool same_iface = true;
     const bool first_frame = IS_START_OF_TRANSFER(tail_byte);
     const bool not_previous_tid =
         computeTransferIDForwardDistance((uint8_t) rx_state->transfer_id, TRANSFER_ID_FROM_TAIL_BYTE(tail_byte)) > 1;
@@ -496,7 +497,7 @@ int16_t canardHandleRxFrame(CanardInstance* ins, const CanardCANFrame* frame, ui
     if (frame->iface_id != rx_state->iface_id)
     {
         // drop frame if coming from unexpected interface
-        return CANARD_OK;
+        //return CANARD_OK;
     }
 
     if (IS_START_OF_TRANSFER(tail_byte) && IS_END_OF_TRANSFER(tail_byte)) // single frame transfer
